@@ -1,0 +1,81 @@
+Target: http://localhost:8080/api/v1/3401626
+Results will be saved to loadtest-results.txt
+
+===== 1. Cold cache — single request latency (post-flush) =====
+Redis flushed.
+Cold (uncached) request: status 200, latency 99.19ms
+
+===== 2. Warm cache — sustained load (all replicas up) =====
+Running autocannon: 10 connections, 10s
+Req/Sec avg: 2805.4
+Latency p50: 6ms
+Latency p97.5: 14ms
+Total requests: 28048
+Throughput avg: 1.01 MB/s
+
+===== 3a. Warm cache — 1 replica only =====
+Stopping app2 and app3...
+Re-warming cache just in case:
+Running autocannon against single replica: 10 connections, 10s
+Req/Sec avg: 2304.6
+Latency p50: 6ms
+Latency p97.5: 14ms
+Total requests: 23044
+Throughput avg: 0.83 MB/s
+
+===== 3b. Warm cache — 3 replicas =====
+Restarting app2 and app3...
+Running autocannon against 3 replicas: 10 connections, 10s
+Req/Sec avg: 2436.6
+Latency p50: 6ms
+Latency p97.5: 16ms
+Total requests: 24360
+Throughput avg: 0.88 MB/s
+
+==================================3 replicas for 100 connections =================================
+
+Running 15s test @ http://localhost:8080/api/v1/3401626
+100 connections
+
+
+┌─────────┬──────┬───────┬───────┬───────┬───────┬──────────┬────────┐
+│ Stat    │ 2.5% │ 50%   │ 97.5% │ 99%   │ Avg   │ Stdev    │ Max    │
+├─────────┼──────┼───────┼───────┼───────┼───────┼──────────┼────────┤
+│ Latency │ 8 ms │ 18 ms │ 65 ms │ 84 ms │ 23 ms │ 19.37 ms │ 400 ms │
+└─────────┴──────┴───────┴───────┴───────┴───────┴──────────┴────────┘
+┌───────────┬─────┬──────┬─────────┬─────────┬──────────┬──────────┬────────┐
+│ Stat      │ 1%  │ 2.5% │ 50%     │ 97.5%   │ Avg      │ Stdev    │ Min    │
+├───────────┼─────┼──────┼─────────┼─────────┼──────────┼──────────┼────────┤
+│ Req/Sec   │ 0   │ 0    │ 4,427   │ 5,259   │ 3,898.34 │ 1,273.61 │ 2,321  │
+├───────────┼─────┼──────┼─────────┼─────────┼──────────┼──────────┼────────┤
+│ Bytes/Sec │ 0 B │ 0 B  │ 1.67 MB │ 1.99 MB │ 1.47 MB  │ 481 kB   │ 877 kB │
+└───────────┴─────┴──────┴─────────┴─────────┴──────────┴──────────┴────────┘
+
+Req/Bytes counts sampled once per second.
+# of samples: 15
+
+59k requests in 15.04s, 22.1 MB read
+
+
+================================ 1 replica for 100 connections ====================================================
+Running 15s test @ http://localhost:8080/api/v1/3401626
+100 connections
+
+
+┌─────────┬───────┬───────┬───────┬────────┬──────────┬───────────┬─────────┐
+│ Stat    │ 2.5%  │ 50%   │ 97.5% │ 99%    │ Avg      │ Stdev     │ Max     │
+├─────────┼───────┼───────┼───────┼────────┼──────────┼───────────┼─────────┤
+│ Latency │ 10 ms │ 20 ms │ 62 ms │ 279 ms │ 32.97 ms │ 166.22 ms │ 6596 ms │
+└─────────┴───────┴───────┴───────┴────────┴──────────┴───────────┴─────────┘
+┌───────────┬────────┬────────┬─────────┬─────────┬─────────┬────────┬────────┐
+│ Stat      │ 1%     │ 2.5%   │ 50%     │ 97.5%   │ Avg     │ Stdev  │ Min    │
+├───────────┼────────┼────────┼─────────┼─────────┼─────────┼────────┼────────┤
+│ Req/Sec   │ 1,298  │ 1,298  │ 2,837   │ 3,943   │ 2,984.4 │ 736.87 │ 1,298  │
+├───────────┼────────┼────────┼─────────┼─────────┼─────────┼────────┼────────┤
+│ Bytes/Sec │ 491 kB │ 491 kB │ 1.07 MB │ 1.49 MB │ 1.13 MB │ 279 kB │ 491 kB │
+└───────────┴────────┴────────┴─────────┴─────────┴─────────┴────────┴────────┘
+
+Req/Bytes counts sampled once per second.
+# of samples: 15
+
+45k requests in 15.05s, 16.9 MB read

@@ -1,0 +1,51 @@
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app1:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      - MONGODB_URL=${MONGODB_URL}
+      - REDIS_HOST=redis
+      - REDIS_LOCAL_PORT=6379
+    ports: ["3001:3000"]
+
+  app2:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      - MONGODB_URL=${MONGODB_URL}
+      - REDIS_HOST=redis
+      - REDIS_LOCAL_PORT=6379
+    ports: ["3002:3000"]
+
+  app3:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      - MONGODB_URL=${MONGODB_URL}
+      - REDIS_HOST=redis
+      - REDIS_LOCAL_PORT=6379
+    ports: ["3003:3000"]
+
+  nginx:
+    image: nginx:latest
+    depends_on:
+      - app1
+      - app2
+      - app3
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro

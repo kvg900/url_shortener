@@ -1,0 +1,56 @@
+Target: http://localhost:8080/api/v1/0635426
+Results will be saved to loadtest-results.txt
+
+===== 1. Cold cache — single request latency (post-flush) =====
+Redis flushed.
+Cold (uncached) request: status 200, latency 633.11ms
+
+===== 2. Warm cache — sustained load (all replicas up) =====
+Running autocannon: 100 connections, 15s
+Req/Sec avg: 3450.07
+Latency p50: 15ms
+Latency p97.5: 60ms
+Total requests: 51746
+Throughput avg: 1.43 MB/s
+
+===== 3a. Warm cache — 1 replica only =====
+Stopping app2 and app3...
+Re-warming cache just in case:
+Running autocannon against single replica: 100 connections, 15s
+Req/Sec avg: 3047.8
+Latency p50: 21ms
+Latency p97.5: 211ms
+Total requests: 45712
+Throughput avg: 1.26 MB/s
+
+===== 3b. Warm cache — 3 replicas =====
+Restarting app2 and app3...
+Running autocannon against 3 replicas: 100 connections, 15s
+Req/Sec avg: 3084.8
+Latency p50: 16ms
+Latency p97.5: 100ms
+Total requests: 46271
+Throughput avg: 1.28 MB/s
+
+=============================================POST test=====================================================
+Running 10s test @ http://localhost:8080/api/v1/shorten
+50 connections
+
+
+┌─────────┬───────┬────────┬─────────┬─────────┬───────────┬───────────┬─────────┐
+│ Stat    │ 2.5%  │ 50%    │ 97.5%   │ 99%     │ Avg       │ Stdev     │ Max     │
+├─────────┼───────┼────────┼─────────┼─────────┼───────────┼───────────┼─────────┤
+│ Latency │ 54 ms │ 122 ms │ 1291 ms │ 2066 ms │ 466.27 ms │ 476.44 ms │ 3115 ms │
+└─────────┴───────┴────────┴─────────┴─────────┴───────────┴───────────┴─────────┘
+┌───────────┬─────────┬─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
+│ Stat      │ 1%      │ 2.5%    │ 50%     │ 97.5%   │ Avg     │ Stdev   │ Min     │
+├───────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
+│ Req/Sec   │ 73      │ 73      │ 101     │ 118     │ 102.3   │ 12.97   │ 73      │
+├───────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
+│ Bytes/Sec │ 25.4 kB │ 25.4 kB │ 35.2 kB │ 41.1 kB │ 35.6 kB │ 4.52 kB │ 25.4 kB │
+└───────────┴─────────┴─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
+
+Req/Bytes counts sampled once per second.
+# of samples: 10
+
+1k requests in 10.08s, 356 kB read

@@ -1,0 +1,53 @@
+# Node dependencies
+node_modules/
+jspm_packages/
+
+# Environment and configuration secrets
+.env
+.env.local
+.env.*.local
+
+# Logs and runtime data
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Redis persistent data dumps
+dump.rdb
+appendonly.aof
+nodes.conf
+
+# Nginx local logs and temp files
+nginx/logs/
+nginx/temp/
+nginx/cache/
+*.pid
+*.sock
+
+# Docker override and local data
+docker-compose.override.yml
+.docker/
+data/
+redis-data/
+mongodb-data/
+
+# Build and distribution
+dist/
+build/
+*.tsbuildinfo
+
+# OS and system files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
