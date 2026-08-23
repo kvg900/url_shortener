@@ -50,7 +50,6 @@ This is a portfolio-scale build, and the load tests reflect that honestly:
 - **Storage scale is untested.** MongoDB Atlas free tier (M0, 512MB cap) was used — nowhere near the 36.5TB design target. Storage/indexing behavior at that scale is unverified.
 - **Read-only load testing so far.** All tests exercise `GET /:shortCode`. The write path (`POST /shorten`, including collision-retry behavior under concurrent writes) has not been load tested, despite being a stated architectural claim.
 
-Framing for discussion: _designed with a specific scale target in mind, demonstrated correctness and scaling behavior at small scale, with an explicit list of what's needed to validate further._
 
 ---
 
@@ -70,4 +69,4 @@ Framing for discussion: _designed with a specific scale target in mind, demonstr
 2. Repeat each benchmark 3–5 times and report mean ± stdev before treating exact percentages as claims.
 3. Fill the concurrency gap (test at 25 and 50 connections) to find where replica count starts to matter.
 4. Load test the write path, including collision-retry under concurrent writes.
-5. Deploy live (Render/Railway/Fly.io free tier) for an end-to-end demo link.
+5. Deploy live for an end-to-end demo link.
